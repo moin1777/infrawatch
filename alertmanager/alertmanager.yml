@@ -1,0 +1,10 @@
+route:
+  group_by: ['alertname']
+  receiver: 'discord_webhook'
+  
+receivers:
+  - name: 'discord_webhook'
+    discord_configs:
+      # Replace to trigger actual Discord notifications
+      - webhook_url: 'https://discord.com/api/webhooks/YOUR_WEBHOOK_HERE'
+        send_resolved: true
