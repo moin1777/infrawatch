@@ -1,0 +1,36 @@
+---
+- name: Deploy InfraWatch Stack
+  hosts: all
+  become: yes
+  vars:
+    project_dir: /opt/infrawatch
+
+  tasks:
+    - name: Ensure project directory exists
+      file:
+        path: "{{ project_dir }}"
+        state: directory
+        mode: '0755'
+
+    - name: Synchronize project files (fast copy)
+      synchronize:
+        src: "{{ playbook_dir }}/../"
+        dest: "{{ project_dir }}/"
+        rsync_opts:
+          - "--exclude=node_modules"
+          - "--exclude=.git"
+          - "--exclude=ansible"
+
+    - name: Deploy docker-compose stack
+      command: docker-compose up -d --build
+      args:
+        chdir: "{{ project_dir }}"
+
+    - name: Verify health
+      uri:
+        url: http://localhost:3000/health
+        return_content: yes
+      register: health_check
+      until: health_check.status == 200
+      retries: 5
+      delay: 5

@@ -1,0 +1,38 @@
+---
+- name: Setup System and Security
+  hosts: all
+  become: yes
+  tasks:
+    - name: Ensure group "docker" exists
+      group:
+        name: docker
+        state: present
+
+    - name: Create deployment user
+      user:
+        name: deploy
+        state: present
+        shell: /bin/bash
+        groups: docker
+        append: yes
+
+    - name: Allow OpenSSH
+      ufw:
+        rule: allow
+        name: OpenSSH
+
+    - name: Open specific ports
+      ufw:
+        rule: allow
+        port: "{{ item }}"
+        proto: tcp
+      loop:
+        - "22"
+        - "80"
+        - "3000"
+        - "3001"
+        - "9090"
+
+    - name: Enable UFW
+      ufw:
+        state: enabled
