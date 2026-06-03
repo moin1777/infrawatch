@@ -24,7 +24,7 @@ jobs:
         run: npm test
 
       - name: Validate Docker Compose
-        run: docker-compose config
+        run: docker compose config
         
       - name: Build Docker Image
         run: docker build -t infrawatch-app:latest .
