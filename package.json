@@ -1,0 +1,18 @@
+{
+  "name": "infrawatch",
+  "version": "1.0.0",
+  "description": "Production-like SRE/DevOps project",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "npx mocha"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "prom-client": "^15.1.3"
+  },
+  "devDependencies": {
+    "mocha": "^11.7.6",
+    "supertest": "^7.2.2"
+  }
+}
